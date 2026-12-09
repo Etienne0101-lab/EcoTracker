@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoTracker — Claim vs. Reality for Consumer Goods</title>
+<meta name="description" content="EcoTracker is a crowdsourced, evidence-backed ledger that cross-references corporate sustainability claims against lifecycle data, supply-chain records and regulatory filings. Open Food Facts meets GitHub, for consumer goods.">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=1">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+<script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <img src="icon.svg?v=1" alt="" width="40" height="40" class="brand-mark">
+      <div>
+        <h1>EcoTracker</h1>
+        <p class="tagline">Open Food Facts meets GitHub — for consumer goods.</p>
+      </div>
+    </div>
+    <p class="stamp">EcoTracker v1 · Dec 9, 2026 · build v1</p>
+  </div>
+  <nav class="wrap" aria-label="Sections">
+    <a href="#scanner">Scanner</a>
+    <a href="#catalogue-section">Browse</a>
+    <a href="#audit">Audit card</a>
+    <a href="#rubric">Scoring rubric</a>
+    <a href="#confidence">Confidence tiers</a>
+    <a href="#submit">Submit evidence</a>
+    <a href="#sources">Data &amp; sources</a>
+    <a href="#limits">Honest limits</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p id="status" class="status" role="status" hidden></p>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <h2 id="hero-heading">Claim vs. Reality, in one scan.</h2>
+    <p class="lede">Brands say “Carbon Neutral” and “100% Recyclable.” EcoTracker turns a barcode into an
+    <strong>Accountability Audit</strong>: what the brand claims, side-by-side with verified lifecycle data —
+    and the greenwashing flags when the two don’t match.</p>
+    <p>EcoTracker is a crowdsourced, evidence-backed ledger. Every score is auditable down to the raw source
+    document, and every edit to the dataset is a version-controlled pull request. No account, no tracking,
+    no uploads in v1 — everything runs in your browser.</p>
+    <p class="seed-note"><strong>Seed audits are illustrative worked examples</strong> — fictional brands used to
+    demonstrate the audit, not legal findings about real brands.</p>
+    <p><a class="btn" href="#scanner">Scan or look up a product</a>
+       <a class="btn btn-secondary" href="#catalogue-section">Browse the 12 seed audits</a></p>
+  </section>
+
+  <section id="scanner" aria-labelledby="scanner-heading">
+    <h2 id="scanner-heading">Scanner</h2>
+    <p>Scan a barcode with your camera, or type the 13-digit GTIN printed under it. Products in the seed
+    catalogue audit instantly; anything else is looked up live on Open Food Facts.</p>
+    <div id="reader" aria-label="Barcode scanner"></div>
+    <p id="scanner-status" class="muted">Camera scanning is a progressive enhancement — it needs the
+    html5-qrcode library and camera permission. Manual entry and the demo barcodes always work.</p>
+    <p>
+      <button type="button" class="btn" id="start-scan">Start camera scan</button>
+      <button type="button" class="btn btn-secondary" id="stop-scan" hidden>Stop camera</button>
+    </p>
+    <form id="lookup-form" class="lookup-form">
+      <label for="gtin-input">GTIN / EAN-13</label>
+      <input id="gtin-input" name="gtin" inputmode="numeric" autocomplete="off" maxlength="13"
+             placeholder="e.g. 8500012345608" required>
+      <button type="submit" class="btn">Look up</button>
+    </form>
+    <h3>Try a demo barcode</h3>
+    <p class="muted">Tap any seed product to run its full audit.</p>
+    <div id="demo-barcodes" class="chips"></div>
+  </section>
+
+  <section id="catalogue-section" aria-labelledby="catalogue-heading">
+    <h2 id="catalogue-heading">Browse the seed catalogue</h2>
+    <p>Twelve plastics &amp; bioplastics audits — the v1 wedge vertical. Search by product, brand, or polymer.</p>
+    <label for="catalogue-search">Search the catalogue</label>
+    <input id="catalogue-search" type="search" placeholder="e.g. PET, PP tub, compostable…" autocomplete="off">
+    <ul id="catalogue" class="catalogue"></ul>
+  </section>
+
+  <section id="audit" aria-labelledby="audit-heading">
+    <h2 id="audit-heading">Audit card</h2>
+    <p class="muted">Your result appears here. The card shows the brand’s claim next to the verified data,
+    the rule flags, the packaging breakdown, and the weighted score — with a confidence badge on every metric.</p>
+    <div id="audit-result">
+      <div class="audit-message">
+        <h3>No product audited yet</h3>
+        <p>Scan a barcode, enter a GTIN, or tap a demo barcode above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rubric" aria-labelledby="rubric-heading">
+    <h2 id="rubric-heading">Scoring rubric</h2>
+    <p>Four pillars, weighted, 0–100. No opaque algorithm: every point is traceable to a component, a claim,
+    or a rule. Full rubric with the worked example: <a href="docs/scoring-rubric.md">docs/scoring-rubric.md</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Pillar</th><th>Weight</th><th>What it measures</th></tr></thead>
+      <tbody>
+        <tr><td>Material &amp; Chemical Truth</td><td>30%</td><td>Virgin vs. post-consumer recycled content, biobased content, resin type, contaminants (PVC, carbon black, multi-layer film, oxo additives).</td></tr>
+        <tr><td>Embodied Carbon &amp; Energy</td><td>25%</td><td>Cradle-to-gate CO₂e of the pack: component weight × indicative LCA factor. No weight data means the pillar is not assessed and scores 0.</td></tr>
+        <tr><td>End-of-Life Reality</td><td>25%</td><td>Actual municipal recycling rates and composting routes — MRF access, not the resin code on the label.</td></tr>
+        <tr><td>Claim Integrity</td><td>20%</td><td>Each marketing claim vs. its substantiation. A claim with no evidence URL takes the <strong>Missing Evidence penalty (−10)</strong>.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Score bands</h3>
+    <ul class="bands">
+      <li><strong>80+ — Verified Leader.</strong> Claims match the evidence across the board.</li>
+      <li><strong>60–79 — Mixed Evidence.</strong> Some claims hold; some need work or better evidence.</li>
+      <li><strong>40–59 — Weak Substantiation.</strong> Claims outrun the evidence.</li>
+      <li><strong>Under 40 — Greenwash Risk.</strong> Marketing and reality are in different places.</li>
+    </ul>
+    <p class="muted">Bands are EcoTracker v1 labels, not regulatory grades.</p>
+  </section>
+
+  <section id="confidence" aria-labelledby="confidence-heading">
+    <h2 id="confidence-heading">Confidence tiers</h2>
+    <p>Every metric carries a confidence badge, so you can see at a glance how solid the evidence is:</p>
+    <ul>
+      <li><span class="badge">Verified EPD</span> — backed by a published Environmental Product Declaration.</li>
+      <li><span class="badge">Regulatory Filing</span> — backed by a regulatory filing or official registry.</li>
+      <li><span class="badge">Crowdsourced Label</span> — from a label photo or a crowdsourced database entry. All v1 seed audits sit here.</li>
+      <li><span class="badge">Unverified Brand Claim</span> — the brand says so; nobody has checked.</li>
+    </ul>
+    <p>Unsubstantiated claims automatically take the Missing Evidence penalty, which incentivises brands to
+    submit verified documentation to improve their score.</p>
+  </section>
+
+  <section id="submit" aria-labelledby="submit-heading">
+    <h2 id="submit-heading">Submit evidence</h2>
+    <p>Product not in the database? Submit what you know. Your entry becomes a draft pull-request JSON that
+    you can download, copy, and open as a PR against <code>data/</code> on GitHub for community verification.</p>
+    <p class="muted"><strong>OCR is planned, not wired:</strong> client-side label OCR (Tesseract.js) is on the
+    roadmap. In v1, type the claim and resin code yourself. <strong>No uploads in v1:</strong> photo files are
+    never sent anywhere — only filenames are recorded in the draft, so you can attach the photos when you open
+    the PR. Drafts are stored in this browser only (localStorage).</p>
+    <form id="evidence-form" class="evidence-form">
+      <div class="form-grid">
+        <p><label for="ev-gtin">GTIN / EAN-13 *</label>
+        <input id="ev-gtin" name="gtin" inputmode="numeric" maxlength="13" required placeholder="8500012345608"></p>
+        <p><label for="ev-name">Product name *</label>
+        <input id="ev-name" name="product_name" required placeholder="e.g. Cold-pressed juice 16oz"></p>
+        <p><label for="ev-brand">Brand</label>
+        <input id="ev-brand" name="brand" placeholder="Brand on the label"></p>
+        <p><label for="ev-claim">Claim text (as printed) *</label>
+        <input id="ev-claim" name="claim_text" required placeholder="e.g. 100% Recyclable"></p>
+        <p><label for="ev-component">Packaging component</label>
+        <input id="ev-component" name="component" placeholder="e.g. bottle"></p>
+        <p><label for="ev-polymer">Polymer</label>
+        <input id="ev-polymer" name="polymer" placeholder="e.g. PET"></p>
+        <p><label for="ev-resin">Resin code</label>
+        <input id="ev-resin" name="resin_code" maxlength="1" placeholder="1–7"></p>
+        <p><label for="ev-weight">Weight (grams)</label>
+        <input id="ev-weight" name="weight_grams" type="number" min="0" step="0.1" placeholder="e.g. 24.5"></p>
+        <p><label for="ev-evidence">Evidence URL</label>
+        <input id="ev-evidence" name="evidence_url" type="url" placeholder="https://… (registry, EPD, filing)"></p>
+        <p><label for="ev-photos">Photos of the packaging (filenames only in v1)</label>
+        <input id="ev-photos" name="photos" type="file" accept="image/*" multiple></p>
+      </div>
+      <p><button type="submit" class="btn">Save draft &amp; download JSON</button></p>
+    </form>
+    <h3>Your drafts (this browser only)</h3>
+    <ul id="draft-list" class="draft-list"></ul>
+    <label for="draft-json">Latest draft JSON</label>
+    <textarea id="draft-json" rows="8" readonly placeholder="Your draft JSON will appear here after you submit the form."></textarea>
+    <p><button type="button" class="btn btn-secondary" id="copy-draft">Copy draft JSON</button></p>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Data &amp; sources</h2>
+    <p>v1 looks up <strong>Open Food Facts live</strong> for products outside the seed catalogue. Everything
+    else is a seed cross-check field or a planned integration — see
+    <a href="docs/data-sources.md">docs/data-sources.md</a> for the full list and what v1 actually does.</p>
+    <ul>
+      <li><strong>Open Food Facts / Open Products Facts</strong> (ODbL) — live lookup, packaging tags mapped to polymers.</li>
+      <li><strong>BPI certified-products registry</strong> — seed cross-check field (<code>bpi_listed</code>), not a live API.</li>
+      <li><strong>USDA BioPreferred</strong> — seed cross-check for biobased content, not a live API.</li>
+      <li><strong>EPA SMM &amp; APR Design® Guide</strong> — MRF acceptance rates behind the rules engine.</li>
+      <li><strong>NREL USLCI / Idemat-style factors</strong> — indicative LCA factors in <code>data/lca-factors.json</code>.</li>
+      <li><strong>FTC Green Guides</strong> — the basis for rules R1 and R6.</li>
+    </ul>
+    <p>The canonical dataset is the Git repository itself: <code>data/seed-products.json</code> is versioned,
+    diffable, and reviewable by pull request. A Supabase/Postgres backend with a daily Git snapshot is planned;
+    v1 is a static Git-backed JSON dataset.</p>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">Honest limits</h2>
+    <ul>
+      <li><strong>Seed audits are illustrative.</strong> All 12 use fictional brands. They demonstrate the audit; they are not findings about real products.</li>
+      <li><strong>LCA numbers are indicative factors</strong> (weight × published-range factor), not product EPDs. A brand’s real footprint needs its own EPD.</li>
+      <li><strong>No live BPI or USDA lookups in v1.</strong> Those registries have no public API we could call; the seed fields are manual cross-checks.</li>
+      <li><strong>No OCR in v1.</strong> Tesseract.js label extraction is planned, not wired.</li>
+      <li><strong>No backend in v1.</strong> No Supabase, no server, no uploads. The dataset is static JSON in this repo; contributions arrive as pull requests.</li>
+      <li><strong>Open Food Facts data is crowdsourced.</strong> Live lookups inherit its coverage gaps and occasional errors, and are labelled Crowdsourced Label.</li>
+      <li><strong>MRF access figures are US indicative averages.</strong> Your municipality may accept more — or less.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>EcoTracker v1 · Dec 9, 2026 · build v1</strong></p>
+    <p>Designed and built by Stephen Craun in Brooklyn, New York.</p>
+    <p>Platform code: <a href="LICENSE">AGPL-3.0</a> · Dataset: <a href="DATA-LICENSE.md">ODbL</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a> ·
+    <a href="https://github.com/Etienne0101-lab/EcoTracker">GitHub — Etienne0101-lab/EcoTracker</a></p>
+    <p class="muted small">Local-first: no account, no tracking, no uploads in v1. Seed audits are illustrative worked examples, not legal findings.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="EcoTracker icon: a green leaf over a barcode">
+  <rect width="512" height="512" rx="96" fill="#14532d"/>
+  <g fill="#ffffff">
+    <rect x="96" y="300" width="14" height="110" rx="4"/>
+    <rect x="122" y="300" width="26" height="110" rx="4"/>
+    <rect x="160" y="300" width="10" height="110" rx="4"/>
+    <rect x="182" y="300" width="22" height="110" rx="4"/>
+    <rect x="216" y="300" width="12" height="110" rx="4"/>
+    <rect x="240" y="300" width="30" height="110" rx="4"/>
+    <rect x="282" y="300" width="10" height="110" rx="4"/>
+    <rect x="304" y="300" width="20" height="110" rx="4"/>
+    <rect x="336" y="300" width="14" height="110" rx="4"/>
+    <rect x="362" y="300" width="26" height="110" rx="4"/>
+    <rect x="400" y="300" width="12" height="110" rx="4"/>
+  </g>
+  <path fill="#4ade80" d="M256 92c-72 8-118 52-128 128 6 4 12 6 18 6 64 0 112-44 122-104 2-12-2-24-12-30z"/>
+  <path fill="#14532d" d="M150 210c34 10 66 30 88 58" stroke="#14532d" stroke-width="10" stroke-linecap="round" fill="none"/>
+</svg>

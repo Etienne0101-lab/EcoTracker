@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EcoTracker</title>
+<style>
+  body { font-family: system-ui, sans-serif; width: 300px; padding: 12px; color: #1a2e1a; }
+  h1 { font-size: 1.1rem; color: #14532d; margin: 0 0 8px; }
+  label { font-weight: 600; display: block; margin: 8px 0 4px; }
+  input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; }
+  button { background: #14532d; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; margin-top: 10px; cursor: pointer; }
+  a { color: #15803d; }
+  .muted { color: #6b7280; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <h1>EcoTracker (prototype)</h1>
+  <p class="muted">Paste a product URL or a 13-digit GTIN to audit it on the live site. No data leaves your browser — the extension only opens the site with your input.</p>
+  <label for="gtin">GTIN / EAN-13 or product URL</label>
+  <input id="gtin" placeholder="e.g. 8500012345608" autocomplete="off">
+  <button id="audit" type="button">Audit on EcoTracker</button>
+  <p><a href="https://etienne0101-lab.github.io/EcoTracker/" target="_blank" rel="noopener">Open the EcoTracker site</a></p>
+  <script src="popup.js"></script>
+</body>
+</html>
